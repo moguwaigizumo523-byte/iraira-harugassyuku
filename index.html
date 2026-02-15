@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>イライラボタン（スマホ対応）</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body {
+    text-align: center;
+    margin-top: 10vh;
+    font-family: sans-serif;
+    background: linear-gradient(135deg, #2c3e50, #000000);
+    color: white;
+  }
+
+  h1 {
+    font-size: 6vw; /* 画面幅に合わせて文字サイズ */
+  }
+
+  button {
+    font-size: 5vw; /* 画面幅に合わせてボタン文字サイズ */
+    padding: 5vw 10vw;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    background: #ff0000;
+    color: white;
+    transition: 0.1s;
+    max-width: 90%; /* 横幅制限 */
+  }
+
+  button:active {
+    transform: scale(0.9);
+    background: #990000;
+  }
+
+  .shake {
+    animation: shake 0.3s;
+  }
+
+  @keyframes shake {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-5px, 5px); }
+    50% { transform: translate(5px, -5px); }
+    75% { transform: translate(-5px, -5px); }
+    100% { transform: translate(0, 0); }
+  }
+</style>
+</head>
+<body>
+
+<h1>😡 イライラボタン 😡</h1>
+<button onclick="iraira(this)" ontouchstart="iraira(this)">ムカッ💢</button>
+
+<script>
+function iraira(btn) {
+  // ボタンを揺らす
+  btn.classList.add("shake");
+  setTimeout(() => btn.classList.remove("shake"), 300);
+
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const oscillator = ctx.createOscillator();
+  const gain = ctx.createGain();
+
+  oscillator.type = "sawtooth"; 
+  oscillator.frequency.setValueAtTime(200, ctx.currentTime);
+  oscillator.frequency.exponentialRampToValueAtTime(40, ctx.currentTime + 0.4);
+
+  oscillator.connect(gain);
+  gain.connect(ctx.destination);
+
+  gain.gain.setValueAtTime(1, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+
+  oscillator.start();
+  oscillator.stop(ctx.currentTime + 0.4);
+}
+</script>
+
+</body>
+</html>
